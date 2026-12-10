@@ -25,4 +25,17 @@ const totalWaterMl = plantCollection.reduce(
   (sum, plant) => sum + plant.waterNeededMl,
   0
 );
-console.log(Answer: ${totalWaterMl} mL\n);
+console.log(`Answer: ${totalWaterMl} mL\n`);
+
+// Challenge Task (Mini Report)
+console.log("Challenge Task: Plant Care Mini Report");
+const careReport = plantCollection.map((plant) => {
+  const daysLeft = plant.every - plant.daysSinceWater;
+  return {
+    Plant: plant.name,
+    Type: plant.category,
+    WaterVolume: `${plant.waterNeededMl} mL`,
+    Status: daysLeft <= 0 ? "Water Today!" : `In ${daysLeft} day(s)`
+  };
+});
+console.table(careReport);
