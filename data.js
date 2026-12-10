@@ -10,3 +10,19 @@ const plantCollection = [
 console.log("Q1: What are all the plant names in our app?");
 const plantNames = plantCollection.map((plant) => plant.name);
 console.log("Answer:", plantNames, "\n");
+
+
+// Question 2 (filter)
+console.log("Q2: Which plants need water today or tomorrow?");
+const thirstyPlants = plantCollection.filter(
+  (plant) => plant.daysSinceWater >= plant.every - 1
+);
+console.log("Answer:", thirstyPlants, "\n");
+
+// Question 3 (reduce)
+console.log("Q3: How much total water (in mL) is needed to water all plants?");
+const totalWaterMl = plantCollection.reduce(
+  (sum, plant) => sum + plant.waterNeededMl,
+  0
+);
+console.log(Answer: ${totalWaterMl} mL\n);
